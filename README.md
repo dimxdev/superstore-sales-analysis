@@ -1,8 +1,12 @@
+**English** | [Bahasa Indonesia](README.id.md)
+
 # Superstore Sales Analysis
 
-Eksplorasi data penjualan retail (EDA) dan prediksi kategori Sales menggunakan Decision Tree. Project ini dibuat sebagai latihan untuk membandingkan dua pendekatan analisis data: **descriptive analysis** (gaya Data Analyst) dan **predictive modeling** (gaya Data Science).
+A retail sales data project that compares two ways of working with the same data: descriptive analysis in the Data Analyst style (exploratory data analysis, or EDA) and predictive modeling in the Data Science style (a Decision Tree classifier). Everything is done in one Jupyter Notebook with Python.
 
-## Tampilan
+The dataset is the [Superstore Sales Dataset](https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting) from Kaggle: 9,800 global retail transactions with customer, product, location, and sales information. The project is a practice exercise for learning the difference between the two approaches.
+
+## Screenshots
 
 <p align="center">
   <img src="docs/screenshots/superstore-sales-analysis-1.webp" width="100%" alt="Superstore Sales Analysis" />
@@ -12,48 +16,46 @@ Eksplorasi data penjualan retail (EDA) dan prediksi kategori Sales menggunakan D
   <img src="docs/screenshots/superstore-sales-analysis-3.webp" width="49%" alt="Superstore Sales Analysis" />
 </p>
 
-## Tentang Project
+## What the notebook does
 
-Dataset yang digunakan adalah [Superstore Sales Dataset](https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting) dari Kaggle, berisi 9.800 transaksi retail global dengan informasi pelanggan, produk, lokasi, dan nilai penjualan.
+1. **Exploratory data analysis.** Checks the shape and columns, summarizes the data, plots the Sales distribution, and compares total sales by product category and by region.
+2. **Decision Tree classification.** Labels each transaction as High if its Sales is above the median and Low otherwise. Region, Category, and Segment are label-encoded as features, the data is split 80% for training and 20% for testing, and a Decision Tree (`max_depth=4`, `random_state=42`) is trained and evaluated. Feature importance shows which input matters most.
 
-Project ini terbagi menjadi dua bagian:
+## Key findings
 
-1. **Exploratory Data Analysis (EDA)** — menjawab pertanyaan deskriptif seperti distribusi penjualan, kategori produk terlaris, dan performa per region.
-2. **Decision Tree Classification** — membangun model sederhana untuk memprediksi apakah sebuah transaksi termasuk kategori Sales tinggi atau rendah, berdasarkan Region, Category, dan Segment.
+- The Sales distribution is right-skewed: most transactions are small, with a few large ones up to $22,638 that pull the mean ($230.77) well above the median ($54.49).
+- Technology is the category with the highest sales ($827,456), followed by Furniture ($728,659) and Office Supplies ($705,422).
+- The West region has the highest sales ($710,220) and the South the lowest ($389,151), about 45% less than West.
+- The Decision Tree reaches 69.18% accuracy using three simple features. Category is by far the dominant factor (98.5% of importance), ahead of Region (1.1%) and Segment (0.4%).
 
-## Temuan Utama
-
-**Distribusi Sales bersifat right-skewed** — mayoritas transaksi bernilai kecil (di bawah $1.000), namun terdapat sejumlah transaksi besar (hingga $22.638) yang menarik rata-rata ke atas. Rata-rata Sales per transaksi adalah $230,77, jauh di atas median $54,49.
-
-**Technology adalah kategori dengan kontribusi penjualan tertinggi** ($827.456), diikuti Furniture ($728.659) dan Office Supplies ($705.422), dengan selisih yang relatif tipis antar kategori.
-
-**Region West menyumbang penjualan tertinggi** ($710.220), sementara Region South tertinggal cukup jauh ($389.151) — sekitar 45% lebih rendah dibanding West.
-
-**Model Decision Tree mencapai akurasi 69,18%** dalam memprediksi kategori Sales (tinggi/rendah) menggunakan tiga fitur sederhana. Analisis feature importance menunjukkan **Category adalah faktor paling dominan** (98,5%), jauh melampaui Region (1,1%) dan Segment (0,4%) — mengonfirmasi temuan EDA bahwa kategori produk sangat memengaruhi nilai transaksi.
-
-## Tools & Library
+## Tech stack
 
 - Python
-- Pandas — manipulasi dan agregasi data
-- Matplotlib & Seaborn — visualisasi data
-- Scikit-learn — Label Encoding, train-test split, Decision Tree Classifier, evaluasi model
+- Pandas for data manipulation and aggregation
+- Matplotlib and Seaborn for charts
+- Scikit-learn for label encoding, train-test split, the Decision Tree classifier, and evaluation
+- Jupyter Notebook
 
-## Struktur Project
+## Project structure
 
 ```
 superstore-sales-analysis/
-├── train.csv                  # dataset mentah
-├── analisis_penjualan.ipynb   # notebook analisis lengkap
-└── README.md
+├── train.csv                  # raw dataset (9,800 rows, 18 columns)
+├── analisis_penjualan.ipynb   # full analysis notebook
+└── docs/screenshots/          # images used in this README
 ```
 
-## Cara Menjalankan
+## Getting started
 
-1. Clone repository ini
-2. Install dependencies: `pip install pandas matplotlib seaborn scikit-learn jupyter`
-3. Buka `analisis_penjualan.ipynb` di Jupyter Notebook atau VS Code
-4. Jalankan sel secara berurutan dari atas ke bawah
+```bash
+git clone https://github.com/dimxdev/superstore-sales-analysis.git
+cd superstore-sales-analysis
+pip install pandas matplotlib seaborn scikit-learn jupyter
+jupyter notebook analisis_penjualan.ipynb
+```
 
-## Catatan
+You can also open the notebook in VS Code. Run the cells in order from top to bottom. The notebook reads `train.csv` from the same folder, so start it from the repository root.
 
-Project ini dibuat untuk tujuan pembelajaran, sebagai bagian dari proses transisi dari latar belakang Software Engineering menuju Data Analyst.
+## Context
+
+Personal learning project, made as part of a transition from a Software Engineering background toward Data Analyst work. The notebook commentary is written in Indonesian.

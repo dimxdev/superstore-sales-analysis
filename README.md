@@ -2,6 +2,16 @@
 
 Eksplorasi data penjualan retail (EDA) dan prediksi kategori Sales menggunakan Decision Tree. Project ini dibuat sebagai latihan untuk membandingkan dua pendekatan analisis data: **descriptive analysis** (gaya Data Analyst) dan **predictive modeling** (gaya Data Science).
 
+## Tampilan
+
+<p align="center">
+  <img src="docs/screenshots/superstore-sales-analysis-1.webp" width="100%" alt="Superstore Sales Analysis" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/superstore-sales-analysis-2.webp" width="49%" alt="Superstore Sales Analysis" />
+  <img src="docs/screenshots/superstore-sales-analysis-3.webp" width="49%" alt="Superstore Sales Analysis" />
+</p>
+
 ## Tentang Project
 
 Dataset yang digunakan adalah [Superstore Sales Dataset](https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting) dari Kaggle, berisi 9.800 transaksi retail global dengan informasi pelanggan, produk, lokasi, dan nilai penjualan.
